@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đối tượng Hình Trụ - JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f4f8;
+            padding-top: 80px;
+        }
+        .box {
+            background-color: white;
+            display: inline-block;
+            padding: 30px 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        h2 { color: #333; }
+        p { font-size: 18px; color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Tính toán với đối tượng Hình Trụ</h2>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        var HinhTru = {
+            radius: 10,
+            height: 15,
+            theTich: function() {
+                return Math.PI * this.radius * this.radius * this.height;
+            },
+            dienTichToanPhan: function() {
+                return 2 * Math.PI * this.radius * (this.height + this.radius);
+            }
+        };
+
+        var output = "Thể tích hình trụ (h = 15): " + HinhTru.theTich().toFixed(2) + " (đv³)<br>";
+        HinhTru.height = 30;
+        output += "Chiều cao sau khi cập nhật: " + HinhTru.height + "<br>";
+        output += "Diện tích toàn phần hình trụ (h = 30): " + HinhTru.dienTichToanPhan().toFixed(2) + " (đv²)";
+        document.getElementById("output").innerHTML = output;
+    </script>
+</body>
+</html>

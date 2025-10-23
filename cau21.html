@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Xác định thứ trong tuần</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            text-align: center;
+            padding-top: 80px;
+        }
+        .box {
+            background: white;
+            display: inline-block;
+            padding: 30px 50px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        h2 {
+            color: #333;
+        }
+        input {
+            padding: 8px;
+            font-size: 16px;
+        }
+        button {
+            padding: 8px 16px;
+            font-size: 16px;
+            margin-left: 5px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Xác định thứ trong tuần của một ngày</h2>
+        <input type="date" id="inputDate">
+        <button onclick="xacDinhThu()">Xem thứ</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function xacDinhThu() {
+            var input = document.getElementById("inputDate").value;
+            if (input === "") {
+                document.getElementById("result").innerHTML = "Vui lòng chọn một ngày!";
+                return;
+            }
+
+            var date = new Date(input);
+            var thuTrongTuan = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+            var thu = thuTrongTuan[date.getDay()];
+
+            document.getElementById("result").innerHTML = "Ngày bạn chọn là: <b>" + thu + "</b>";
+        }
+    </script>
+
+</body>
+</html>

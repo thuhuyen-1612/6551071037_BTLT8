@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Hiển thị ngày giờ hiện tại</title>
+    <script>
+        var today = new Date();
+        var ngay = today.getDate();
+        var thang = today.getMonth() + 1;
+        var nam = today.getFullYear();
+        var gio = today.getHours();
+        var phut = today.getMinutes();
+        var giay = today.getSeconds();
+        alert("Trang này cho biết\nNgày: " + ngay + "/" + thang + "/" + nam + " Giờ: " + gio + ":" + phut + ":" + giay);
+    </script>
+</head>
+<body>
+</body>
+</html>
